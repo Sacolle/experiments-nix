@@ -46,8 +46,8 @@
             printValues = rowStr: 
             let 
                 row = lib.splitString "," rowStr;
-                values = lib.zipListsWith (name: v: "${name}: ${builtins.toString v}") headers row;
-                bar = "=============================";
+                values = lib.zipListsWith (name: v: ''echo "${name}: ${builtins.toString v}"'') headers row;
+                bar = ''echo "============================="'';
             in
                 "${bar}\n${concat "\n" values}\n${bar}";
 
@@ -59,16 +59,16 @@
         pkgs.writeShellScriptBin "run-experiment" ''
             set -euox pipefail
 
-            ${optString (preamble != "") "=== Running Preamble ==="} 
+            ${optString (preamble != "") ''echo "=== Running Preamble ==="''} 
             ${preamble}            
 
-            ${optString (buildScript != "") "=== Starting Build ==="} 
+            ${optString (buildScript != "") ''echo "=== Starting Build ==="''} 
             ${buildScript}
 
             echo "=== Running Experiments ==="
             ${lib.concatStringsSep "\n" generatedCommands}
 
-            ${optString (postamble != "") "=== Running Postamble ==="} 
+            ${optString (postamble != "") ''echo "=== Running Postamble ==="''} 
             ${postamble}
               
             echo "=== Done ==="
