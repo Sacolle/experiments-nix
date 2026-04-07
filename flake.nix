@@ -59,7 +59,7 @@
         pkgs.writeShellScriptBin "run-experiment" ''
             set -euox pipefail
 
-            ${optString (preamble != "") echo "=== Running Preamble ==="} 
+            ${optString (preamble != "") "=== Running Preamble ==="} 
             ${preamble}            
 
             ${optString (buildScript != "") "=== Starting Build ==="} 
@@ -68,7 +68,7 @@
             echo "=== Running Experiments ==="
             ${lib.concatStringsSep "\n" generatedCommands}
 
-            ${optString (postamble != "") echo "=== Running Postamble ==="} 
+            ${optString (postamble != "") "=== Running Postamble ==="} 
             ${postamble}
               
             echo "=== Done ==="
