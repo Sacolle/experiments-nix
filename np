@@ -18,7 +18,7 @@ if [ ! -f "$NIX_CONF_FILE" ]; then
     cat << EOF > "$NIX_CONF_FILE"
     experimental-features = nix-command flakes
     extra-substituters = https://cuda-maintainers.cachix.org
-    extra-trusted-public-keys = cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E=
+    extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
 EOF
 fi
 # 3. INSTALLATION LOGIC (Download nix-portable)
